@@ -1,0 +1,23 @@
+description: "Add a task and mark it done"
+output: docs/demo.gif
+viewport:
+  width: 1000
+  height: 640
+maxMb: 5
+settle: 900
+stepDelay: 320
+
+steps:
+  - goto: /
+  - wait: 400
+  - caption: "Add a task"
+  - click: "#title"
+  - type:
+      selector: "#title"
+      value: "Ship the demo skill"
+  - click: "#add"
+  - wait: 700
+  - caption: "Mark it done"
+  - click: "li:last-child .check"
+  - expect: "text=Ship the demo skill"
+  - wait: 900

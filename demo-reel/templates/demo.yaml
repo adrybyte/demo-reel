@@ -1,0 +1,72 @@
+# demo.yaml — scenario for the demo-reel skill.
+# Lives in your app repo, next to package.json. Commit it.
+#
+# One file per flow:
+#   demo.yaml           -> docs/demo.gif          (the default demo)
+#   demo-checkout.yaml  -> docs/demo-checkout.gif
+#
+# Leave `url` empty to let the skill detect the dev server port.
+# Set `start` only when detection guesses wrong.
+
+description: "What this demo shows" # used as the caption in the README gallery
+# order: 1 # gallery order; the default demo is always first
+# output: docs/demo.gif
+
+# url: http://localhost:5173
+# start: npm run dev
+
+viewport:
+  width: 1000
+  height: 640
+
+maxMb: 5
+maxSeconds: 25
+settle: 900 # ms to wait after the first load
+stepDelay: 320 # ms of pause after each action
+typeDelay: 45 # ms between keystrokes
+
+# Runtime problems found while recording.
+# Levels: fail (stops the run) or warn (reported only).
+# strict: true promotes every warn to fail.
+checks:
+  pageErrors: fail # uncaught JS exception
+  serverErrors: fail # response 5xx
+  clientErrors: warn # response 4xx
+  consoleErrors: warn # console.error
+  dom: # suspicious text on the page at the end
+    - application error
+    - cannot read propert
+    - unhandled
+    - failed to fetch
+    - something went wrong
+  ignore: [] # url patterns to skip, e.g. ["*analytics*"]
+
+steps:
+  - goto: /
+  - wait: 400
+  - caption: "Create a booking"
+  - click: "text=New booking"
+  - type:
+      selector: "input[name=name]"
+      value: "Ana Torres"
+  - type:
+      selector: "input[name=email]"
+      value: "ana@example.com"
+  - click: "button[type=submit]"
+  - expect: "text=Ana Torres"
+  - caption: "Done"
+  - wait: 900
+
+# Available steps
+# --------------
+# - goto: /path
+# - click: "<selector>"
+# - type: { selector: "<selector>", value: "text", delay: 45 }
+# - fill: { selector: "<selector>", value: "text" }   # instant, no cursor typing
+# - press: Enter
+# - hover: "<selector>"
+# - scroll: 600            # pixels
+# - scroll: "<selector>"   # scroll element into view
+# - wait: 500              # milliseconds
+# - expect: "<selector>"   # fails the recording if missing
+# - caption: "Step text"   # overlay label at the bottom

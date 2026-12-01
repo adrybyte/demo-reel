@@ -1,0 +1,21 @@
+{
+  "skills": [
+    {
+      "name": "demo-reel",
+      "version": "3",
+      "files": [
+        "SKILL.md",
+        "LICENSE",
+        "package.json",
+        "scripts/detect-app.mjs",
+        "scripts/record-web.mjs",
+        "scripts/inspect-gif.mjs",
+        "scripts/embed-readme.mjs",
+        "scripts/serve-static.mjs",
+        "scripts/overlay.mjs",
+        "templates/demo.yaml",
+        "references/scenario.md"
+      ]
+    }
+  ]
+}

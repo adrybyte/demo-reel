@@ -1,0 +1,11 @@
+description: "Mark a task as done"
+order: 2
+
+steps:
+  - goto: /
+  - wait: 400
+  - caption: "Mark it as done"
+  - click: "li[data-item] .check"
+  - wait: 700
+  - caption: "Done"
+  - wait: 700

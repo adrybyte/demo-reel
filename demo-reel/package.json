@@ -1,0 +1,40 @@
+{
+  "name": "demo-reel",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Record a short GIF demo of a web app and embed it in the repository README.",
+  "license": "MIT",
+  "homepage": "https://github.com/adrybyte/demo-reel#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/adrybyte/demo-reel.git"
+  },
+  "bugs": {
+    "url": "https://github.com/adrybyte/demo-reel/issues"
+  },
+  "keywords": [
+    "opencode",
+    "claude-code",
+    "skill",
+    "playwright",
+    "gif",
+    "demo",
+    "readme"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "detect": "node scripts/detect-app.mjs",
+    "record": "node scripts/record-web.mjs",
+    "verify": "node scripts/inspect-gif.mjs",
+    "embed": "node scripts/embed-readme.mjs"
+  },
+  "dependencies": {
+    "gifenc": "^1.0.3",
+    "playwright-core": "^1.49.0",
+    "pngjs": "^7.0.0",
+    "yaml": "^2.6.1"
+  }
+}
