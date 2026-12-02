@@ -112,9 +112,7 @@ try {
   try {
     Invoke-WebRequest -Uri $url -OutFile $zip -UseBasicParsing
   } catch {
-    Fail "could not download $url"
-    Say 'Check your connection, or install manually: ' + $DocsUrl
-    exit 1
+    throw "could not download $url`nCheck your connection, or install manually: $DocsUrl"
   }
 
   $unzipped = Join-Path $tmp 'unzipped'
@@ -125,8 +123,7 @@ try {
     Select-Object -First 1
 
   if (-not $source) {
-    Fail 'the download did not contain the skill folder'
-    exit 1
+    throw 'the download did not contain the skill folder'
   }
 
   $parent = Split-Path -Path $Target -Parent
@@ -148,14 +145,17 @@ try {
   $missing = @('playwright-core', 'gifenc', 'pngjs', 'yaml') |
     Where-Object { -not (Test-Path (Join-Path $Target "node_modules\$_")) }
   if ($missing.Count -gt 0) {
-    Fail ('missing packages: ' + ($missing -join ', '))
-    exit 1
+    throw ('missing packages: ' + ($missing -join ', '))
   }
   Ok 'install verified'
+
+  if ($backup -and (Test-Path $backup)) {
+    Remove-Item -Path $backup -Recurse -Force -ErrorAction SilentlyContinue
+  }
 } catch {
   Fail $_.Exception.Message
+  Remove-Item -Path $Target -Recurse -Force -ErrorAction SilentlyContinue
   if ($backup -and (Test-Path $backup)) {
-    Remove-Item -Path $Target -Recurse -Force -ErrorAction SilentlyContinue
     Move-Item -Path $backup -Destination $Target -ErrorAction SilentlyContinue
     Warn 'previous copy restored'
   }

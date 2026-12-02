@@ -24,9 +24,11 @@ in the same place, with dependencies ready. None of them edit `opencode.json`.
 Paste this into the chat:
 
 ```
-Install the demo-reel skill. Clone https://github.com/adrybyte/demo-reel,
-copy only the demo-reel folder to ~/.config/opencode/skills/demo-reel, then run
-npm install inside that folder. Do not edit opencode.json.
+Install the demo-reel skill:
+1. Clone https://github.com/adrybyte/demo-reel into a temporary folder.
+2. Copy only its demo-reel subfolder to ~/.config/opencode/skills/demo-reel.
+3. Run npm install inside that new folder.
+4. Delete the temporary clone. Do not edit opencode.json.
 ```
 
 ### You have a terminal
