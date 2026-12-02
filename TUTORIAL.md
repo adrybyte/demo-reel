@@ -16,17 +16,66 @@ Nothing else: no ffmpeg, no gifsicle, no vhs, no video file.
 
 ## 2. Install the skill
 
-Pick one location:
+Pick the door that matches where you are. All of them install the same thing,
+in the same place, with dependencies ready. None of them edit `opencode.json`.
+
+### OpenCode is already open
+
+Paste this into the chat:
+
+```
+Install the demo-reel skill. Clone https://github.com/adrybyte/demo-reel,
+copy only the demo-reel folder to ~/.config/opencode/skills/demo-reel, then run
+npm install inside that folder. Do not edit opencode.json.
+```
+
+### You have a terminal
+
+Windows PowerShell:
+
+```powershell
+irm https://raw.githubusercontent.com/adrybyte/demo-reel/main/install.ps1 | iex
+```
+
+macOS, Linux or WSL:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/adrybyte/demo-reel/main/install.sh | sh
+```
+
+### You do not want a terminal
+
+Download the repository ZIP (**Code → Download ZIP**), unzip it, and
+double-click `install.cmd`. A window opens, does the work, and stays open so you
+can read the result. That is the whole install.
+
+### Check it worked
+
+```sh
+node ~/.config/opencode/skills/demo-reel/scripts/doctor.mjs
+```
+
+On Windows:
+
+```powershell
+node "$env:USERPROFILE\.config\opencode\skills\demo-reel\scripts\doctor.mjs"
+```
+
+The doctor reports Node, the dependencies and Chrome/Edge in normal language,
+and ends with the prompt to paste. If something is missing it says what to
+download, not a stack trace.
+
+Skills are discovered on save, so no restart is needed. If the skill does not
+show up, run `/reload` in OpenCode.
+
+### Manual install (advanced)
+
+Copy the `demo-reel` folder into one of these locations and run `npm install`
+inside it:
 
 ```sh
 ~/.config/opencode/skills/demo-reel     # every project
 .opencode/skills/demo-reel              # one project
-```
-
-Copy the `demo-reel` folder there and install its dependencies:
-
-```sh
-cd ~/.config/opencode/skills/demo-reel && npm install
 ```
 
 On Windows, a junction keeps a single copy in sync with this repo:
@@ -37,8 +86,9 @@ New-Item -ItemType Junction `
   -Target "F:\path\to\this\repo\demo-reel"
 ```
 
-Skills are discovered on save, so no restart is needed. If the skill does not
-show up, run `/reload` in OpenCode.
+The installers accept `--update` (`-Update` on Windows) to refresh a copy,
+`--force` (`-Force`) to overwrite it, and `--uninstall` (`-Uninstall`) to remove
+it. Running the plain installer twice is safe: it refuses to overwrite silently.
 
 ## 3. Use it from OpenCode
 
@@ -64,16 +114,21 @@ Or name the skill explicitly if the agent does not pick it up:
 
 What happens next:
 
-1. The agent reads `package.json` and your routes, and proposes a `demo.yaml`.
-2. It shows you the scenario **before** recording. This is where you say "click
-   Filters first" or "start at /demo".
+1. The agent reads `package.json` and your routes, and writes the `demo.yaml`.
+2. If the app is small and the main flow is obvious, it records straight away.
+   If there are several flows, a login, or unclear routes, it asks one question
+   first. You do not need to know what a CSS selector is.
 3. It asks permission to run commands. Accept: without a shell it cannot start
    your app.
-4. It records, verifies, and updates the README.
+4. It records, verifies, and updates the README. The report shows the
+   `demo.yaml` it used, so you can ask for a change if the story is wrong.
 
 You do one thing at the end: **open the GIF and look at it**. The skill checks
 frames and errors automatically, but only you can judge whether the demo tells
 the story well.
+
+If something is missing, the agent says it in plain language — for example
+"Chrome is not installed, download it here" — not a Playwright stack trace.
 
 ## 4. Use it by hand
 
@@ -202,6 +257,8 @@ blocks, not both, or the same GIF appears twice.
 | `over the 5 MB budget` | The GIF is too heavy. | `viewport.width: 900`, `colors: 128`, fewer steps. |
 | `Unable to find element` in the overlay log | The page navigated and lost the overlay. | Add a `wait` after the navigation. |
 | A 40 KB GIF of nothing | The page barely changes. | The scenario has no story: add real actions. |
+| `no usable browser found` | Chrome, Edge and Playwright Chromium are all missing. | Install Chrome from google.com/chrome, or run the doctor. |
+| `Cannot find package 'playwright-core'` | The skill dependencies were never installed. | Run the installer again, or `npm install` in the skill folder. |
 
 A blocking issue writes the GIF anyway and exits with code 1. You can look at
 the result, but CI or the agent will refuse to call it done.

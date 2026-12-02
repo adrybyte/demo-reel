@@ -37,22 +37,72 @@ description at worst. This one records the app for real, then checks its own wor
 - **Light install.** `playwright-core` + your installed Chrome or Edge. No 150 MB
   browser download.
 
-## Install
+## Install in 30 seconds
 
-Copy the `demo-reel` folder into a skills directory:
+Pick the door that matches where you are. All three end in the same place:
+the skill in `~/.config/opencode/skills/demo-reel` with dependencies installed.
+**No configuration file is edited** — OpenCode discovers skills in that folder.
+
+### OpenCode is already open
+
+Paste this into the chat:
 
 ```
-~/.config/opencode/skills/demo-reel      # global
-.opencode/skills/demo-reel               # per project
+Install the demo-reel skill. Clone https://github.com/adrybyte/demo-reel,
+copy only the demo-reel folder to ~/.config/opencode/skills/demo-reel, then run
+npm install inside that folder. Do not edit opencode.json.
 ```
 
-Then install its dependencies:
+The agent runs the steps for you.
+
+### You have a terminal
+
+Windows PowerShell:
+
+```powershell
+irm https://raw.githubusercontent.com/adrybyte/demo-reel/main/install.ps1 | iex
+```
+
+macOS, Linux or WSL:
 
 ```sh
-cd ~/.config/opencode/skills/demo-reel && npm install
+curl -fsSL https://raw.githubusercontent.com/adrybyte/demo-reel/main/install.sh | sh
 ```
 
-On Windows, a junction keeps one copy in sync:
+### You do not want a terminal
+
+On GitHub: **Code → Download ZIP**, unzip it, then double-click `install.cmd`
+(Windows). The window stays open and tells you what happened.
+
+### After installing
+
+```sh
+node ~/.config/opencode/skills/demo-reel/scripts/doctor.mjs
+```
+
+On Windows PowerShell:
+
+```powershell
+node "$env:USERPROFILE\.config\opencode\skills\demo-reel\scripts\doctor.mjs"
+```
+
+The doctor checks Node, the dependencies and Chrome/Edge, then prints the exact
+prompt to use. Problems are written in normal language, with a link to the fix.
+
+The installers are idempotent: running one twice does not duplicate anything.
+Use `--update` (`-Update` on Windows) to refresh an existing copy, `--force`
+(`-Force`) to overwrite it, and `--uninstall` (`-Uninstall`) to remove it.
+
+### Manual install (advanced)
+
+Copy the `demo-reel` folder to one of these locations and run `npm install` inside:
+
+```
+~/.config/opencode/skills/demo-reel      # every project
+.opencode/skills/demo-reel               # one project
+```
+
+On Windows, a junction keeps one copy in sync with this repo:
 
 ```powershell
 New-Item -ItemType Junction `
@@ -78,7 +128,16 @@ the cached copy.
 
 New to the skill? [TUTORIAL.md](TUTORIAL.md) walks through it step by step.
 
-Create `demo.yaml` in your app repo:
+Open OpenCode in your app folder and paste:
+
+```
+Use demo-reel to record a GIF of the main flow and put it in the README.
+```
+
+The agent writes `demo.yaml`, records the app, verifies the frames and embeds
+the GIF. You only look at the result.
+
+Or do it yourself. Create `demo.yaml` in your app repo:
 
 ```yaml
 output: docs/demo.gif

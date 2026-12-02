@@ -27,6 +27,7 @@
   },
   "scripts": {
     "detect": "node scripts/detect-app.mjs",
+    "doctor": "node scripts/doctor.mjs",
     "record": "node scripts/record-web.mjs",
     "verify": "node scripts/inspect-gif.mjs",
     "embed": "node scripts/embed-readme.mjs"

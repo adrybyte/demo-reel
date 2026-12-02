@@ -2,12 +2,14 @@
   "skills": [
     {
       "name": "demo-reel",
-      "version": "3",
+      "version": "4",
       "files": [
         "SKILL.md",
         "LICENSE",
         "package.json",
+        "package-lock.json",
         "scripts/detect-app.mjs",
+        "scripts/doctor.mjs",
         "scripts/record-web.mjs",
         "scripts/inspect-gif.mjs",
         "scripts/embed-readme.mjs",

@@ -16,14 +16,21 @@ HTML). Desktop and CLI apps are out of scope.
 
 ## Prerequisites
 
-Check that `node_modules` exists in this skill's directory. If it does not:
+The installer already runs `npm install`. To check an installation, run:
 
 ```sh
-cd "<this skill's directory>" && npm install
+node "<this skill's directory>/scripts/doctor.mjs"
+```
+
+If it reports missing packages, install them once:
+
+```sh
+cd "<this skill's directory>" && npm install --omit=dev
 ```
 
 A browser is required. The recorder tries Chrome, then Edge, then Playwright's
-bundled Chromium, and stops with a clear message if none work.
+bundled Chromium, and stops with a clear message if none work. The doctor checks
+the same three and names the one it found.
 
 ## Workflow
 
@@ -45,7 +52,18 @@ To fill a scenario in:
 2. Pick the 3-6 actions that best explain the product. Short beats long.
 3. Add `expect` after every state change that matters.
 4. Write a `description`, it becomes the gallery caption.
-5. Show the scenarios to the user before recording.
+5. Do not show the scenario before recording unless the flow is ambiguous. If
+   the app is small and has one obvious happy path, record it and include the
+   scenario in the final report so the user can ask for changes.
+
+Ask one question first only when the choice is genuinely the user's:
+
+- several unrelated flows compete for the hero GIF
+- the app needs a login and no public route tells the story
+- the start route is unclear
+
+Never ask the user to choose a CSS selector or to understand step syntax. Use
+`references/scenario.md` and the app source to decide.
 
 Read `references/scenario.md` for every step type, the runtime checks, port
 detection and size tuning.
@@ -125,7 +143,24 @@ idempotent: running them again replaces the block instead of duplicating it.
 - Commit the GIFs and the `demo*.yaml` files; never commit `.demo/`.
 
 Report to the user: one line per demo with its path, size in MB, duration and
-how many issues were found.
+how many issues were found. Include the `demo*.yaml` files so the user can see
+what was recorded and ask for a different story.
+
+## Talking to the user
+
+The person asking may not know what Node, a selector or a dev server is. Report
+outcomes, not internals:
+
+- "Chrome is not installed. Download it from https://www.google.com/chrome/ and
+  tell me when it is done." — not a Playwright launch stack trace.
+- "The app did not start. The command failed with: <one line>." — not the full
+  server log.
+- "The GIF is in docs/demo.gif: 2.1 MB, 7 seconds, no runtime errors." — not the
+  frame table.
+
+Fix a failed recording yourself when the fix is mechanical: a selector that
+moved, a missing `wait`, a detected port. Ask only when the decision belongs to
+the user: which flow to show, what text should appear, whether a login is fine.
 
 ## Rules
 
