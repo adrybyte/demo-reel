@@ -174,7 +174,7 @@ function joinUrl(base, path) {
   return `${base.replace(/\/$/, '')}/${String(path).replace(/^\//, '')}`
 }
 
-export async function launchBrowser() {
+export async function launchBrowser({ headless = true } = {}) {
   const attempts = [
     { engine: 'chrome', options: { channel: 'chrome' } },
     { engine: 'msedge', options: { channel: 'msedge' } },
@@ -183,7 +183,7 @@ export async function launchBrowser() {
   const errors = []
   for (const attempt of attempts) {
     try {
-      const browser = await chromium.launch({ headless: true, ...attempt.options })
+      const browser = await chromium.launch({ headless, ...attempt.options })
       return { browser, engine: attempt.engine }
     } catch (error) {
       errors.push(`  ${attempt.engine}: ${String(error.message).split('\n')[0]}`)
