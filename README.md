@@ -263,6 +263,34 @@ Frame delays come from real capture timestamps, so playback matches real time.
 Identical consecutive frames are merged, which is why a long `wait` costs almost
 nothing in file size.
 
+## Library
+
+The CLI is a thin wrapper: the recorder itself lives in `demo-reel/lib/engine.mjs`
+and can be imported by other tools once the folder is linked or installed as a
+dependency.
+
+```js
+import { launchBrowser, loadDemo, recordDemo } from 'demo-reel'
+import { inspectDemo } from 'demo-reel/inspect'
+
+const demo = loadDemo('demo.yaml', process.cwd(), {})
+const { browser, engine } = await launchBrowser()
+
+const meta = await recordDemo({
+  browser,
+  engine,
+  server: { url: 'http://localhost:5173' },
+  demo,
+  overrides: {},
+})
+
+const checks = inspectDemo({ cwd: process.cwd(), name: meta.name })
+await browser.close()
+```
+
+`setLogger(fn)` redirects the engine's progress lines, which is how the studio
+streams them into its UI instead of stderr.
+
 ## Size budget
 
 2-4 MB is normal for a 1000×640 GIF of around 8 seconds. When it grows:
