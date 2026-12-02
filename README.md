@@ -76,6 +76,10 @@ curl -fsSL https://raw.githubusercontent.com/adrybyte/demo-reel/main/install.sh 
 On GitHub: **Code → Download ZIP**, unzip it, then double-click `install.cmd`
 (Windows). The window stays open and tells you what happened.
 
+If Windows shows a SmartScreen warning, choose **More info → Run anyway**. Both
+`install.cmd` and `install.ps1` are plain text: you can open them and read what
+they do with Notepad first.
+
 ### After installing
 
 ```sh

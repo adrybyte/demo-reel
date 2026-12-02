@@ -51,6 +51,10 @@ Download the repository ZIP (**Code → Download ZIP**), unzip it, and
 double-click `install.cmd`. A window opens, does the work, and stays open so you
 can read the result. That is the whole install.
 
+If Windows shows a SmartScreen warning, choose **More info → Run anyway**.
+`install.cmd` and `install.ps1` are plain text; open them in Notepad if you want
+to see exactly what they do.
+
 ### Check it worked
 
 ```sh
